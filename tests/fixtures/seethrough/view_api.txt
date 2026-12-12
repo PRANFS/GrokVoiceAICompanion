@@ -1,0 +1,13 @@
+Client.predict() Usage Info
+---------------------------
+Named API endpoints: 1
+
+ - predict(image, resolution, seed, tblr_split, api_name="/inference") -> (download_layered_psd, separated_layers)
+    Parameters:
+     - [Image] image: filepath (required)  (A local filepath or publicly available URL.) 
+     - [Slider] resolution: float (not required, defaults to:   768)  
+     - [Slider] seed: float (not required, defaults to:   42)  
+     - [Checkbox] tblr_split: bool (not required, defaults to:   False)  
+    Returns:
+     - [File] download_layered_psd: filepath 
+     - [Gallery] separated_layers: list[dict(image: filepath, caption: str | None) | dict(video: filepath, caption: str | None)] 

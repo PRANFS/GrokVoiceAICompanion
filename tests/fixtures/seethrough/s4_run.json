@@ -1,0 +1,360 @@
+{
+  "ran_at": "2026-12-10T14:17:52Z",
+  "space": "24yearsold/see-through-demo",
+  "hf_token_used": true,
+  "request": {
+    "api_name": "/inference",
+    "image": "handle_file(character_source.jpg)",
+    "resolution": 768,
+    "seed": 42,
+    "tblr_split": false
+  },
+  "connect_s": 3.1,
+  "job_type": "Job",
+  "polled_status": [
+    {
+      "t_s": 0.0,
+      "type": "status",
+      "code": "STARTING",
+      "rank": null,
+      "queue_size": null,
+      "eta": null,
+      "success": null,
+      "progress_data": null,
+      "log": null
+    },
+    {
+      "t_s": 6.0,
+      "type": "status",
+      "code": "PROCESSING",
+      "rank": null,
+      "queue_size": null,
+      "eta": null,
+      "success": null,
+      "progress_data": null,
+      "log": null
+    },
+    {
+      "t_s": 68.0,
+      "type": "status",
+      "code": "FINISHED",
+      "rank": null,
+      "queue_size": null,
+      "eta": null,
+      "success": true,
+      "progress_data": null,
+      "log": null
+    },
+    {
+      "t_s": 114.0,
+      "type": "status",
+      "code": "FINISHED",
+      "rank": 0,
+      "queue_size": null,
+      "eta": null,
+      "success": true,
+      "progress_data": null,
+      "log": null
+    }
+  ],
+  "all_updates": [
+    {
+      "t_s": 6.0,
+      "type": "status",
+      "code": "IN_QUEUE",
+      "rank": 0,
+      "queue_size": 1,
+      "eta": 115.93341176986695,
+      "success": null,
+      "progress_data": null,
+      "log": null
+    },
+    {
+      "t_s": 6.0,
+      "type": "status",
+      "code": "PROCESSING",
+      "rank": null,
+      "queue_size": null,
+      "eta": null,
+      "success": null,
+      "progress_data": null,
+      "log": null
+    },
+    {
+      "t_s": 68.0,
+      "type": "status",
+      "code": "FINISHED",
+      "rank": null,
+      "queue_size": null,
+      "eta": null,
+      "success": true,
+      "progress_data": null,
+      "log": null
+    },
+    {
+      "t_s": 68.0,
+      "type": "output",
+      "final": true,
+      "success": true,
+      "outputs_shape": {
+        "type": "dict",
+        "items": {
+          "data": {
+            "type": "list",
+            "len": 2,
+            "first_items": [
+              {
+                "type": "dict",
+                "items": {
+                  "path": {
+                    "type": "str",
+                    "value": "/tmp/gradio/cc0215614fc67827a778099b71e1e6205ca5e108f4512c842a1413dccedec7b1/seethrough_output.psd"
+                  },
+                  "url": {
+                    "type": "str",
+                    "value": "https://24yearsold-see-through-demo.hf.space/gradio_api/file=/tmp/gradio/cc0215614fc67827a778099b71e1e6205ca5e108f4512c842a1413dccedec7b1/seethrough_output.psd"
+                  },
+                  "size": {
+                    "type": "int",
+                    "repr": "13858818"
+                  },
+                  "orig_name": {
+                    "type": "str",
+                    "value": "seethrough_output.psd"
+                  },
+                  "mime_type": {
+                    "type": "NoneType",
+                    "repr": "None"
+                  },
+                  "is_stream": {
+                    "type": "bool",
+                    "repr": "False"
+                  },
+                  "meta": {
+                    "type": "dict",
+                    "items": {
+                      "_type": {
+                        "type": "str",
+                        "value": "gradio.FileData"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "list",
+                "len": 24,
+                "first_items": [
+                  {
+                    "type": "dict",
+                    "items": {
+                      "image": {
+                        "type": "dict",
+                        "keys": [
+                          "path",
+                          "url",
+                          "size",
+                          "orig_name",
+                          "mime_type",
+                          "is_stream",
+                          "meta"
+                        ]
+                      },
+                      "caption": {
+                        "type": "str",
+                        "value": "back hair"
+                      }
+                    }
+                  },
+                  {
+                    "type": "dict",
+                    "items": {
+                      "image": {
+                        "type": "dict",
+                        "keys": [
+                          "path",
+                          "url",
+                          "size",
+                          "orig_name",
+                          "mime_type",
+                          "is_stream",
+                          "meta"
+                        ]
+                      },
+                      "caption": {
+                        "type": "str",
+                        "value": "bottomwear"
+                      }
+                    }
+                  },
+                  {
+                    "type": "dict",
+                    "items": {
+                      "image": {
+                        "type": "dict",
+                        "keys": [
+                          "path",
+                          "url",
+                          "size",
+                          "orig_name",
+                          "mime_type",
+                          "is_stream",
+                          "meta"
+                        ]
+                      },
+                      "caption": {
+                        "type": "str",
+                        "value": "ears"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "is_generating": {
+            "type": "bool",
+            "repr": "False"
+          },
+          "duration": {
+            "type": "float",
+            "repr": "64.19012403488159"
+          },
+          "average_duration": {
+            "type": "float",
+            "repr": "113.45615470409393"
+          },
+          "render_config": {
+            "type": "NoneType",
+            "repr": "None"
+          },
+          "changed_state_ids": {
+            "type": "list",
+            "len": 0,
+            "first_items": []
+          },
+          "used_cache": {
+            "type": "NoneType",
+            "repr": "None"
+          }
+        }
+      }
+    }
+  ],
+  "first_seen_s": {
+    "STARTING": 0.0,
+    "PROCESSING": 6.0,
+    "FINISHED": 68.0
+  },
+  "timed_out": false,
+  "total_s": 117.1,
+  "submit_to_done_s": 114.0,
+  "quota_mentions": [],
+  "quota_numbers": [],
+  "result_shape": {
+    "type": "tuple",
+    "len": 2,
+    "first_items": [
+      {
+        "type": "str",
+        "value": "<TEMP>\\gradio\\6b43d312f57e0583996d89c4308604554bef809a21357c7f7a7c22f83ed2a1f3\\seethrough_output.psd",
+        "is_file": true,
+        "suffix": ".psd",
+        "size_bytes": 13858818
+      },
+      {
+        "type": "list",
+        "len": 24,
+        "first_items": [
+          {
+            "type": "dict",
+            "items": {
+              "image": {
+                "type": "str",
+                "value": "<TEMP>\\gradio\\780693f0bc25a9b89e269add167846271ac2a635b0e4047665ea2cdd51a3e59b\\image.webp",
+                "is_file": true,
+                "suffix": ".webp",
+                "size_bytes": 38450
+              },
+              "caption": {
+                "type": "str",
+                "value": "back hair"
+              }
+            }
+          },
+          {
+            "type": "dict",
+            "items": {
+              "image": {
+                "type": "str",
+                "value": "<TEMP>\\gradio\\42dabf902b951b360a1417ba84225449537ab38495b472d1d36db81dc9c5a09e\\image.webp",
+                "is_file": true,
+                "suffix": ".webp",
+                "size_bytes": 3510
+              },
+              "caption": {
+                "type": "str",
+                "value": "bottomwear"
+              }
+            }
+          },
+          {
+            "type": "dict",
+            "items": {
+              "image": {
+                "type": "str",
+                "value": "<TEMP>\\gradio\\c7380cb14547f907672638c6c4f77859aaf00bd81eb2bd87d05936c1e6c9b1ad\\image.webp",
+                "is_file": true,
+                "suffix": ".webp",
+                "size_bytes": 5890
+              },
+              "caption": {
+                "type": "str",
+                "value": "ears"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "psd": {
+    "saved_to": "tests/fixtures/local/character.psd",
+    "source_name": "seethrough_output.psd",
+    "size_bytes": 13858818,
+    "signature": "8BPS",
+    "version": 1,
+    "channels": 4,
+    "height": 768,
+    "width": 768,
+    "depth": 8,
+    "color_mode": 3
+  },
+  "psd_valid": true,
+  "gallery_captions": [
+    "back hair",
+    "bottomwear",
+    "ears",
+    "earwear",
+    "eyebrow",
+    "eyelash",
+    "eyewear",
+    "eyewhite",
+    "face",
+    "footwear",
+    "front hair",
+    "handwear",
+    "head",
+    "headwear",
+    "irides",
+    "legwear",
+    "mouth",
+    "neck",
+    "neckwear",
+    "nose",
+    "objects",
+    "tail",
+    "topwear",
+    "wings"
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "ran_at": "2026-12-10T14:20:08Z",
+  "psd": {
+    "width": 768,
+    "height": 768,
+    "depth": 8,
+    "channels": 4,
+    "color_mode": "3",
+    "version": 1
+  },
+  "composite_png": "_composite.png",
+  "layers": [
+    {
+      "index": 0,
+      "name": "back hair",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "back_hair.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 1,
+      "name": "neck",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "neck.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 2,
+      "name": "handwear",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "handwear.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 3,
+      "name": "topwear",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "topwear.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 4,
+      "name": "eyebrow",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "eyebrow.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 5,
+      "name": "ears",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "ears.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 6,
+      "name": "face",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "face.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 7,
+      "name": "nose",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "nose.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 8,
+      "name": "eyewear",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "eyewear.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 9,
+      "name": "eyewhite",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "eyewhite.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 10,
+      "name": "eyelash",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "eyelash.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 11,
+      "name": "irides",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "irides.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 12,
+      "name": "mouth",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "mouth.png",
+      "png_mode": "RGBA"
+    },
+    {
+      "index": 13,
+      "name": "front hair",
+      "kind": "pixel",
+      "is_group": false,
+      "parent": null,
+      "bbox": [
+        0,
+        0,
+        768,
+        768
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "BlendMode.NORMAL",
+      "png": "front_hair.png",
+      "png_mode": "RGBA"
+    }
+  ],
+  "layer_count": 14,
+  "v3_tags_present": [
+    "front hair",
+    "back hair",
+    "face",
+    "irides",
+    "eyebrow",
+    "eyewhite",
+    "eyelash",
+    "eyewear",
+    "ears",
+    "nose",
+    "mouth",
+    "neck",
+    "topwear",
+    "handwear"
+  ],
+  "v3_tags_absent": [
+    "headwear",
+    "earwear",
+    "neckwear",
+    "bottomwear",
+    "legwear",
+    "footwear",
+    "tail",
+    "wings",
+    "objects"
+  ],
+  "names_not_in_v3_tags": []
+}

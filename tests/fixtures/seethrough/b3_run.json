@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-12-10T17:33:02Z",
+  "image": "character_source.jpg",
+  "status_texts": [
+    "Connecting to the layer-separation service",
+    "Sending the image to the layer-separation service"
+  ],
+  "decomposer": {
+    "provider": "hf_space",
+    "target": "24yearsold/see-through-demo",
+    "resolution": 768,
+    "seed": 42
+  },
+  "hf_token_set": true,
+  "error": {
+    "kind": "quota",
+    "message": "Hugging Face's free GPU quota for today is used up. Try again tomorrow, add a Hugging Face PRO token, or use your own GPU server.",
+    "detail": "AppError: You have exceeded your free ZeroGPU quota (180s requested vs. 172s left). Try again in 20:44:49. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU | ZeroGPU quota exceeded"
+  },
+  "duration_s": 7.1,
+  "psd_downloads": [],
+  "token_retry_fired": false
+}

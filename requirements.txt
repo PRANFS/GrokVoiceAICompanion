@@ -1,32 +1,27 @@
 # Grok Voice AI Companion - Python Dependencies
+# Requires Python 3.11 or higher (FastAPI 0.166 and websockets 17 dropped 3.10).
 
 # Web Framework
-fastapi>=0.109.0
-uvicorn[standard]>=0.27.0
+fastapi>=0.166.0
+uvicorn[standard]>=0.56.0
 
 # WebSocket support
-websockets>=12.0
+websockets>=17.4
 
-# HTTP client for API calls (0.28.0+ required for Python 3.13)
-httpx>=0.28.0
-aiohttp>=3.9.0
+# HTTP client for API calls
+httpx>=0.29.0
 
 # Environment variables
-python-dotenv>=1.0.0
+python-dotenv>=1.2.4
 
 # Translation
 deep-translator>=1.11.4
 
 # Local STT
-moonshine-voice>=0.0.56
+moonshine-voice>=0.1.6
 
-# Static files and templates
-jinja2>=3.1.3
-aiofiles>=23.2.1
-
-# Audio processing (optional, for advanced features)
-# numpy>=1.26.0
-# sounddevice>=0.4.6
+# Character layer decomposition (See-Through Gradio Space, Part B)
+gradio-client>=2.7.2
 
 # Development
-watchfiles>=0.21.0
+watchfiles>=1.3.0

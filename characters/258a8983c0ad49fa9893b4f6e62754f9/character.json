@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "258a8983c0ad49fa9893b4f6e62754f9",
+  "name": "Mira",
+  "description": "a cute cyberpunk catgirl",
+  "image_prompt": "Anime-style character illustration of a cute cyberpunk catgirl.\nExactly one character, shown from the waist up, facing the viewer directly with the head\nstraight and centred. The whole head and all of the hair are inside the frame, with empty\nspace above the head. Both eyes are fully open and looking at the viewer. The mouth is\nslightly open in a gentle smile. Both arms hang relaxed at the sides and do not cover the\nbody. Hair does not cover the eyes, and nothing is in front of the face or body.\nPlain flat white background, no scenery, no text, no props.\nClean line art, flat cel shading, even lighting.",
+  "image_model": "grok-imagine-image-2.0",
+  "created_at": "2026-12-12T08:22:25Z",
+  "status": "ready",
+  "status_detail": null,
+  "error": null,
+  "error_kind": null,
+  "checks": {
+    "single_character": true,
+    "facing_viewer": true,
+    "eyes_open": true,
+    "mouth_open": true,
+    "face_unobstructed": true,
+    "plain_background": true,
+    "note": ""
+  },
+  "decomposer": {
+    "provider": "hf_space",
+    "target": "24yearsold/see-through-demo",
+    "resolution": 768,
+    "seed": 42,
+    "duration_s": 93.7
+  },
+  "rig": {
+    "merge_neck": false
+  },
+  "files": {
+    "source": "source.jpg",
+    "psd": "layers.psd",
+    "rig_settings": null
+  }
+}

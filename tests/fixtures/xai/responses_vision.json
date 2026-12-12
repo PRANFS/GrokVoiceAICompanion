@@ -1,0 +1,115 @@
+{
+  "_comment": "Recorded by scripts/probe_xai.py step 4 (plan A0): POST /v1/responses on grok-4.6 with an input_image data URL (320x240 JPEG of a red apple), detail=auto. Sanitized: base64 and encrypted payloads replaced with placeholders.",
+  "recorded_at": "2026-12-10T14:19:51+00:00",
+  "request": {
+    "model": "grok-4.6",
+    "input": [
+      {
+        "role": "system",
+        "content": "You describe images. Answer in one short sentence."
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_image",
+            "image_url": "<base64 8795 chars>",
+            "detail": "auto"
+          },
+          {
+            "type": "input_text",
+            "text": "What is in this image?"
+          }
+        ]
+      }
+    ],
+    "reasoning": {
+      "effort": "low"
+    },
+    "temperature": 0.7,
+    "store": false
+  },
+  "expected_output_text": "A simple cartoon red apple with a brown stem and green leaf.",
+  "response": {
+    "created_at": 1796912390,
+    "completed_at": 1796912391,
+    "id": "25bf67d8-1390-925b-9672-c3e5e7cdbe48",
+    "max_output_tokens": null,
+    "model": "grok-4.6",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_25bf67d8-1390-925b-9672-c3e5e7cdbe48",
+        "summary": [],
+        "type": "reasoning",
+        "status": "completed",
+        "encrypted_content": "<encrypted 344 chars>"
+      },
+      {
+        "content": [
+          {
+            "type": "output_text",
+            "text": "A simple cartoon red apple with a brown stem and green leaf.",
+            "logprobs": [],
+            "annotations": []
+          }
+        ],
+        "id": "msg_25bf67d8-1390-925b-9672-c3e5e7cdbe48",
+        "role": "assistant",
+        "type": "message",
+        "status": "completed"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "previous_response_id": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": "detailed"
+    },
+    "temperature": 0.7,
+    "text": {
+      "format": {
+        "type": "text"
+      }
+    },
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.95,
+    "usage": {
+      "input_tokens": 1353,
+      "input_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "output_tokens": 54,
+      "output_tokens_details": {
+        "reasoning_tokens": 41
+      },
+      "total_tokens": 1407,
+      "num_sources_used": 0,
+      "num_server_side_tools_used": 0,
+      "cost_in_usd_ticks": 13020000,
+      "context_details": {
+        "input_tokens": 1353,
+        "output_tokens": 62
+      }
+    },
+    "user": null,
+    "incomplete_details": null,
+    "status": "completed",
+    "store": false,
+    "metadata": {
+      "system_fingerprint": "fp_165c91cd45003b45"
+    },
+    "background": false,
+    "service_tier": "default",
+    "truncation": "disabled",
+    "top_logprobs": 0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "prompt_cache_key": null,
+    "max_tool_calls": null,
+    "safety_identifier": null,
+    "error": null,
+    "instructions": null
+  }
+}

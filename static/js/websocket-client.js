@@ -20,6 +20,7 @@ class GrokWebSocketClient {
         this.onVolumeChange = options.onVolumeChange || (() => {});
         this.onBackgroundUpdate = options.onBackgroundUpdate || (() => {});
         this.onVisionResponse = options.onVisionResponse || (() => {});
+        this.onMood = options.onMood || (() => {}); // B7: {"type":"avatar.mood","mood":"<free text>"}
         this.onError = options.onError || (() => {});
         
         // WebSocket
@@ -331,6 +332,7 @@ class GrokWebSocketClient {
                     break;
                     
                 case 'response.audio.delta':
+                case 'response.output_audio.delta':
                     if (message.delta) {
                         if (this.visionSuppressing) {
                             break;
@@ -349,6 +351,7 @@ class GrokWebSocketClient {
                     break;
                     
                 case 'response.audio_transcript.delta':
+                case 'response.output_audio_transcript.delta':
                     if (message.delta) {
                         if (this.visionSuppressing) break;
                         if (this._holdingForTranscript) {
@@ -361,6 +364,7 @@ class GrokWebSocketClient {
                     break;
                     
                 case 'response.audio_transcript.done':
+                case 'response.output_audio_transcript.done':
                     if (this.visionSuppressing) {
                         this.currentTranscript = '';
                         break;
@@ -422,6 +426,12 @@ class GrokWebSocketClient {
                         this.onBackgroundUpdate(message.image_url, message.topic);
                     }
                     break;
+
+                case 'avatar.mood':
+                    // B7: free-text mood from the topic analysis; the active avatar maps it.
+                    console.log('🙂 Avatar mood:', message.mood);
+                    this.onMood(message.mood);
+                    break;
                     
                 case 'vision.response':
                     console.log('👁️ Vision response:', message.text?.substring(0, 80));
@@ -431,6 +441,14 @@ class GrokWebSocketClient {
                     // Turn off the webcam after the response — it will be
                     // re-initialized on the next vision trigger if needed.
                     this.stopWebcam();
+                    break;
+
+                default:
+                    // Ignore every other event on purpose, for example the
+                    // realtime server's {"type":"ping"} keepalives and
+                    // conversation.item.added. The type is already logged
+                    // above. Unknown events must not raise an error or toast,
+                    // and must not touch the audio-hold or vision state.
                     break;
             }
         } catch (error) {

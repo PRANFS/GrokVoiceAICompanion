@@ -1,0 +1,135 @@
+{
+  "ran_at": "2026-12-10T14:17:41Z",
+  "model": "grok-4.6",
+  "instruction": "You check character illustrations before they are split into animation layers.\nReply with only this JSON object, using true or false for each field:\n{\"single_character\": _, \"facing_viewer\": _, \"eyes_open\": _, \"mouth_open\": _,\n \"face_unobstructed\": _, \"plain_background\": _, \"note\": \"<the biggest problem in at most 12 words, or empty>\"}",
+  "image": "character_source.jpg",
+  "request_form": "system_item",
+  "latency_s": 4.15,
+  "http_status": 200,
+  "response": {
+    "created_at": 1796912262,
+    "completed_at": 1796912265,
+    "id": "61299290-c769-919a-a389-abfbd051ea5a",
+    "max_output_tokens": null,
+    "model": "grok-4.6",
+    "object": "response",
+    "parallel_tool_calls": true,
+    "previous_response_id": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": "detailed"
+    },
+    "temperature": 0.7,
+    "text": {
+      "format": {
+        "type": "text"
+      }
+    },
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.95,
+    "usage": {
+      "input_tokens": 2370,
+      "input_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "output_tokens": 356,
+      "output_tokens_details": {
+        "reasoning_tokens": 307
+      },
+      "total_tokens": 2726,
+      "num_sources_used": 0,
+      "num_server_side_tools_used": 0,
+      "cost_in_usd_ticks": 51480000,
+      "context_details": {
+        "input_tokens": 2370,
+        "output_tokens": 363
+      }
+    },
+    "user": null,
+    "incomplete_details": null,
+    "status": "completed",
+    "store": true,
+    "metadata": {
+      "system_fingerprint": "fp_165c91cd45003b45"
+    },
+    "background": false,
+    "service_tier": "default",
+    "truncation": "disabled",
+    "top_logprobs": 0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "prompt_cache_key": null,
+    "max_tool_calls": null,
+    "safety_identifier": null,
+    "error": null,
+    "instructions": null,
+    "output": [
+      {
+        "id": "rs_61299290-c769-919a-a389-abfbd051ea5a",
+        "summary": [
+          {
+            "text": "I will examine the character illustration and respond with a JSON object.\n\nThe illustration shows a single anime-style girl with white twintails and glasses. She faces the viewer and has open eyes and mouth. I am checking whether her glasses count as face obstruction.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning",
+        "status": "completed",
+        "encrypted_content": "<926 chars omitted>"
+      },
+      {
+        "content": [
+          {
+            "type": "output_text",
+            "text": "{\"single_character\": true, \"facing_viewer\": true, \"eyes_open\": true, \"mouth_open\": true, \"face_unobstructed\": true, \"plain_background\": true, \"note\": \"\"}",
+            "logprobs": [],
+            "annotations": []
+          }
+        ],
+        "id": "msg_61299290-c769-919a-a389-abfbd051ea5a",
+        "role": "assistant",
+        "type": "message",
+        "status": "completed"
+      }
+    ]
+  },
+  "output_item_types": [
+    "reasoning",
+    "message"
+  ],
+  "reply_text": "{\"single_character\": true, \"facing_viewer\": true, \"eyes_open\": true, \"mouth_open\": true, \"face_unobstructed\": true, \"plain_background\": true, \"note\": \"\"}",
+  "had_code_fence": false,
+  "parseable": true,
+  "parsed": {
+    "single_character": true,
+    "facing_viewer": true,
+    "eyes_open": true,
+    "mouth_open": true,
+    "face_unobstructed": true,
+    "plain_background": true,
+    "note": ""
+  },
+  "missing_keys": [],
+  "non_bool_keys": [],
+  "extra_keys": [],
+  "all_seven_keys": true,
+  "note_is_str": true,
+  "usage": {
+    "input_tokens": 2370,
+    "input_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "output_tokens": 356,
+    "output_tokens_details": {
+      "reasoning_tokens": 307
+    },
+    "total_tokens": 2726,
+    "num_sources_used": 0,
+    "num_server_side_tools_used": 0,
+    "cost_in_usd_ticks": 51480000,
+    "context_details": {
+      "input_tokens": 2370,
+      "output_tokens": 363
+    }
+  }
+}

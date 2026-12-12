@@ -1,0 +1,4 @@
+# Vendored upstream files must stay byte-identical to upstream (LF line endings).
+# Turn off end-of-line conversion here so core.autocrlf=true cannot rewrite them
+# to CRLF on checkout. See NOTICE.md.
+* -text

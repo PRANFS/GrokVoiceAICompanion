@@ -1,0 +1,109 @@
+{
+  "_comment": "Recorded by scripts/probe_xai.py step 2 (plan A0): POST /v1/responses on grok-4.6, reasoning effort low, system item + user item, temperature 0.7. Sanitized: base64 and encrypted payloads replaced with placeholders.",
+  "recorded_at": "2026-12-10T14:22:33+00:00",
+  "request": {
+    "model": "grok-4.6",
+    "input": [
+      {
+        "role": "system",
+        "content": "You are a topic analyzer. Given a new message, describe its topic and mood.\n\nRespond in JSON format only:\n{\"topic\": \"brief description of the topic, under 10 words\", \"mood\": \"one word\"}"
+      },
+      {
+        "role": "user",
+        "content": "New message: I love walking on the beach at sunset with you."
+      }
+    ],
+    "reasoning": {
+      "effort": "low"
+    },
+    "temperature": 0.7
+  },
+  "expected_output_text": "{\"topic\": \"romantic sunset beach walk together\", \"mood\": \"loving\"}",
+  "response": {
+    "created_at": 1796912549,
+    "completed_at": 1796912551,
+    "id": "1e36670f-d365-475a-8c10-7ba1c75e39c9",
+    "max_output_tokens": null,
+    "model": "grok-4.6",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_1e36670f-d365-475a-8c10-7ba1c75e39c9",
+        "summary": [
+          {
+            "text": "I will analyze the topic of this message.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning",
+        "status": "completed",
+        "encrypted_content": "<encrypted 1086 chars>"
+      },
+      {
+        "content": [
+          {
+            "type": "output_text",
+            "text": "{\"topic\": \"romantic sunset beach walk together\", \"mood\": \"loving\"}",
+            "logprobs": [],
+            "annotations": []
+          }
+        ],
+        "id": "msg_1e36670f-d365-475a-8c10-7ba1c75e39c9",
+        "role": "assistant",
+        "type": "message",
+        "status": "completed"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "previous_response_id": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": "detailed"
+    },
+    "temperature": 0.7,
+    "text": {
+      "format": {
+        "type": "text"
+      }
+    },
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.95,
+    "usage": {
+      "input_tokens": 1277,
+      "input_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "output_tokens": 183,
+      "output_tokens_details": {
+        "reasoning_tokens": 167
+      },
+      "total_tokens": 1460,
+      "num_sources_used": 0,
+      "num_server_side_tools_used": 0,
+      "cost_in_usd_ticks": 19240000,
+      "context_details": {
+        "input_tokens": 1277,
+        "output_tokens": 191
+      }
+    },
+    "user": null,
+    "incomplete_details": null,
+    "status": "completed",
+    "store": true,
+    "metadata": {
+      "system_fingerprint": "fp_165c91cd45003b45"
+    },
+    "background": false,
+    "service_tier": "default",
+    "truncation": "disabled",
+    "top_logprobs": 0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "prompt_cache_key": null,
+    "max_tool_calls": null,
+    "safety_identifier": null,
+    "error": null,
+    "instructions": null
+  }
+}

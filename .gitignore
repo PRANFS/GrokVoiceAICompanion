@@ -44,3 +44,10 @@ frontend/build/
 *.tmp
 *.temp
 .cache/
+
+# Probe output, local test fixtures, generated characters (Path B plan, A0)
+scripts/probe_results.json
+tests/fixtures/local/
+characters/
+__pycache__/
+*.pyc

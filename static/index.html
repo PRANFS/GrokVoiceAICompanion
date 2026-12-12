@@ -11,7 +11,7 @@
     <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
     
     <!-- PixiJS and Live2D -->
-    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.0/dist/pixi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.3/dist/pixi.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
 </head>
 <body>
@@ -28,6 +28,8 @@
         <!-- Live2D Canvas Container -->
         <div id="canvas-container">
             <canvas id="live2d-canvas"></canvas>
+            <!-- Custom 2D character (CharacterAvatar); hidden while Live2D is shown -->
+            <canvas id="character-canvas" class="hidden"></canvas>
         </div>
 
         <!-- Pipeline Mode Selector -->
@@ -45,9 +47,12 @@
             <label>Select Avatar</label>
             <select id="model-dropdown">
                 <option value="/static/models/kei_vowels_pro/runtime/kei_vowels_pro.model3.json">Kei Vowels Pro</option>
+                <optgroup id="character-optgroup" label="My Characters" hidden></optgroup>
             </select>
             <button id="load-custom-btn" class="secondary-btn">📁 Load Custom</button>
             <input type="file" id="custom-model-input" accept=".model3.json" style="display: none;">
+
+            <button id="create-character-btn" class="secondary-btn" type="button">✨ Create Character</button>
             
             <button id="personality-btn" class="secondary-btn">🎭 Edit Personality</button>
             
@@ -91,6 +96,91 @@
             </div>
         </div>
 
+        <!-- Create Character Modal (character-creator.js) -->
+        <div id="character-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="character-modal-title">
+            <div class="modal-content character-modal-content">
+                <div class="modal-header">
+                    <h2 id="character-modal-title">✨ Create Character</h2>
+                    <button id="cc-close-btn" class="close-btn" type="button" aria-label="Close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <!-- Step 1: Describe -->
+                    <section id="cc-step-describe" class="cc-step" aria-label="Describe">
+                        <label for="cc-description">Describe your character</label>
+                        <textarea id="cc-description" maxlength="500" rows="4" placeholder="a shy librarian with silver twin-tails and round glasses"></textarea>
+                        <div class="cc-counter"><span id="cc-description-count">0</span>/500</div>
+
+                        <fieldset id="cc-provider-group" class="cc-provider-group">
+                            <legend>Layer separation</legend>
+                            <label class="cc-radio">
+                                <input type="radio" name="cc-provider" value="hf_space" checked>
+                                <span>Hugging Face (free daily quota)</span>
+                                <span class="cc-provider-state" data-provider-state="hf_space"></span>
+                            </label>
+                            <label class="cc-radio disabled">
+                                <input type="radio" name="cc-provider" value="self_hosted" disabled>
+                                <span>My GPU server</span>
+                                <span class="cc-provider-state" data-provider-state="self_hosted">(checking…)</span>
+                            </label>
+                        </fieldset>
+                        <p id="cc-privacy-note" class="cc-note">Your chosen image is sent to Hugging Face for layer separation.</p>
+
+                        <p id="cc-describe-error" class="cc-error hidden" role="alert"></p>
+                        <div id="cc-generate-progress" class="cc-progress hidden" aria-live="polite">
+                            <div class="cc-spinner"></div>
+                            <span id="cc-generate-progress-text"></span>
+                        </div>
+                        <div class="cc-actions">
+                            <button id="cc-generate-btn" class="primary-btn" type="button"><span id="cc-generate-label">✨ Generate</span></button>
+                        </div>
+                    </section>
+
+                    <!-- Step 2: Choose -->
+                    <section id="cc-step-choose" class="cc-step hidden" aria-label="Choose">
+                        <p class="cc-note">Pick the portrait to bring to life. The chips show an automatic check of each portrait; ⚠ marks a likely problem (hover for the reason).</p>
+                        <div id="cc-candidates" class="cc-candidates" role="radiogroup" aria-label="Portraits"></div>
+                        <label for="cc-name">Name</label>
+                        <input type="text" id="cc-name" maxlength="40" placeholder="Mira" autocomplete="off">
+                        <p id="cc-choose-provider" class="cc-note"></p>
+                        <p id="cc-choose-error" class="cc-error hidden" role="alert"></p>
+                        <div class="cc-actions">
+                            <button id="cc-back-btn" class="secondary-btn" type="button">← Back</button>
+                            <button id="cc-create-btn" class="primary-btn" type="button" disabled>Create</button>
+                        </div>
+                    </section>
+
+                    <!-- Step 3: Wait -->
+                    <section id="cc-step-wait" class="cc-step hidden" aria-label="Wait">
+                        <div class="cc-wait">
+                            <div id="cc-wait-spinner" class="cc-spinner cc-spinner-large"></div>
+                            <div class="cc-wait-text">
+                                <p id="cc-wait-name" class="cc-wait-name"></p>
+                                <p id="cc-wait-status" class="cc-wait-status" aria-live="polite"></p>
+                                <p class="cc-wait-elapsed">Elapsed: <span id="cc-wait-elapsed">0:00</span></p>
+                            </div>
+                        </div>
+                        <p class="cc-note">This usually takes a few minutes. You can close this window: the character keeps being made, and a message appears when it is ready or if it fails.</p>
+                        <div class="cc-actions">
+                            <button id="cc-wait-retry-btn" class="secondary-btn hidden" type="button">Retry</button>
+                            <button id="cc-new-btn" class="secondary-btn" type="button">Create another</button>
+                            <button id="cc-wait-close-btn" class="primary-btn" type="button">Close</button>
+                        </div>
+                    </section>
+
+                    <!-- My characters -->
+                    <section id="cc-library" class="cc-library" aria-labelledby="cc-library-title">
+                        <h3 id="cc-library-title">My characters</h3>
+                        <p class="cc-note cc-tuning-help">Eyes or mouth in the wrong place? Download the PSD, open <a href="https://852wa.github.io/Anime2.5DRig/" target="_blank" rel="noopener noreferrer">https://852wa.github.io/Anime2.5DRig/</a>, drop the PSD in, fix the anchors with E and export the settings.</p>
+                        <p class="cc-note cc-tuning-help">Then choose “Import tuning…” on that character here.</p>
+                        <p id="cc-list-error" class="cc-error hidden" role="alert"></p>
+                        <p id="cc-list-empty" class="cc-note">No characters yet.</p>
+                        <ul id="cc-list" class="cc-list"></ul>
+                        <input type="file" id="cc-tuning-input" accept=".json,application/json" class="hidden">
+                    </section>
+                </div>
+            </div>
+        </div>
+
         <!-- Subtitle Display (for non-English languages) -->
         <div id="subtitle-display" class="hidden">
             <p id="subtitle-text"></p>
@@ -129,11 +219,22 @@
 
         <!-- Error Toast -->
         <div id="error-toast" class="hidden"></div>
+
+        <!-- Notices with actions (character ready, "Use now", character errors) -->
+        <div id="notice-stack" aria-live="polite"></div>
     </div>
 
     <!-- Application Scripts -->
     <script src="/static/js/live2d-avatar.js"></script>
+    <!-- Custom 2D characters: vendored Anime2.5DRig (unmodified; ag-psd.min.js loads only in the worker) -->
+    <script src="/static/vendor/anime25drig/rigger.js"></script>
+    <script src="/static/vendor/anime25drig/runtime.js"></script>
+    <script src="/static/vendor/anime25drig/genericparts.js"></script>
+    <script src="/static/vendor/anime25drig/renderer.js"></script>
+    <script src="/static/js/character-rig-core.js"></script>
+    <script src="/static/js/character-avatar.js"></script>
     <script src="/static/js/websocket-client.js"></script>
+    <script src="/static/js/character-creator.js"></script>
     <script src="/static/js/app.js"></script>
 </body>
 </html>

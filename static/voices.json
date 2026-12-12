@@ -41,6 +41,190 @@
       "multilingual": true
     },
     {
+      "id": "altair",
+      "name": "Altair",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "gender": "female",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "carina",
+      "name": "Carina",
+      "gender": "female",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "castor",
+      "name": "Castor",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "celeste",
+      "name": "Celeste",
+      "gender": "female",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "cosmo",
+      "name": "Cosmo",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "helios",
+      "name": "Helios",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "helix",
+      "name": "Helix",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "iris",
+      "name": "Iris",
+      "gender": "female",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "kepler",
+      "name": "Kepler",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "liora",
+      "name": "Liora",
+      "gender": "female",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "lumen",
+      "name": "Lumen",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "luna",
+      "name": "Luna",
+      "gender": "female",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "lux",
+      "name": "Lux",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "naksh",
+      "name": "Naksh",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "orion",
+      "name": "Orion",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "perseus",
+      "name": "Perseus",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "rigel",
+      "name": "Rigel",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "sirius",
+      "name": "Sirius",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "ursa",
+      "name": "Ursa",
+      "gender": "female",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "zagan",
+      "name": "Zagan",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
+      "id": "zenith",
+      "name": "Zenith",
+      "gender": "male",
+      "language": "Multilingual",
+      "base_language": null,
+      "multilingual": true
+    },
+    {
       "id": "f4b9d6fc",
       "name": "Omar",
       "gender": "male",

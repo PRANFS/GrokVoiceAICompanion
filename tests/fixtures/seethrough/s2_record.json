@@ -1,0 +1,34 @@
+{
+  "ran_at": "2026-12-10T14:17:18Z",
+  "attempt": 1,
+  "request": {
+    "model": "grok-imagine-image-2.0",
+    "prompt": "Anime-style character illustration of a shy librarian with silver twin-tails and round glasses.\nExactly one character, shown from the waist up, facing the viewer directly with the head\nstraight and centred. The whole head and all of the hair are inside the frame, with empty\nspace above the head. Both eyes are fully open and looking at the viewer. The mouth is\nslightly open in a gentle smile. Both arms hang relaxed at the sides and do not cover the\nbody. Hair does not cover the eyes, and nothing is in front of the face or body.\nPlain flat white background, no scenery, no text, no props.\nClean line art, flat cel shading, even lighting.",
+    "aspect_ratio": "1:1",
+    "resolution": "1k",
+    "n": 1,
+    "response_format": "b64_json"
+  },
+  "template_change": null,
+  "latency_s": 9.99,
+  "http_status": 200,
+  "response_shape": {
+    "usage": {
+      "cost_in_usd_ticks": 400000000
+    },
+    "data": [
+      {
+        "b64_json": "<276900 chars base64>",
+        "mime_type": "image/jpeg"
+      }
+    ]
+  },
+  "bytes": 207674,
+  "magic_hex": "ffd8ffe000104a4649460001",
+  "format": "jpg",
+  "mime": "image/jpeg",
+  "saved_to": "tests/fixtures/local/character_source.jpg",
+  "width": 1024,
+  "height": 1024,
+  "pil_mode": "RGB"
+}

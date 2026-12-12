@@ -1,0 +1,1138 @@
+{
+  "_comment": "Recorded by scripts/probe_xai.py step 7 (plan A0) against wss://api.x.ai/v1/realtime?model=grok-voice-3.0 with no OpenAI-Beta header. Events in arrival order; dir=client entries mark what the probe sent. Audio payloads replaced with '<base64 N chars>', the saved personality instructions with '<instructions N chars>', and the assistant's (in-persona) spoken text with '<assistant transcript N chars>'.",
+  "recorded_at": "2026-12-10T14:20:25+00:00",
+  "session_update_sent": {
+    "type": "session.update",
+    "session": {
+      "instructions": "<instructions 977 chars>",
+      "voice": "eve",
+      "turn_detection": {
+        "type": "server_vad",
+        "threshold": 0.2,
+        "prefix_padding_ms": 300,
+        "silence_duration_ms": 500
+      },
+      "audio": {
+        "input": {
+          "format": {
+            "type": "audio/pcm",
+            "rate": 24000
+          }
+        },
+        "output": {
+          "format": {
+            "type": "audio/pcm",
+            "rate": 24000
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "web_search"
+        },
+        {
+          "type": "x_search"
+        }
+      ]
+    }
+  },
+  "text_turn_prompt": "Say hello in one short sentence.",
+  "audio_input": "tests/fixtures/local/speech_vision.pcm (TTS of 'Look at this, what am I holding?') in 100 ms chunks at real-time pace, then 1 s of silence",
+  "events": [
+    {
+      "t": 0.0,
+      "dir": "client",
+      "type": "connect",
+      "url": "wss://api.x.ai/v1/realtime?model=grok-voice-3.0",
+      "headers": [
+        "Authorization: Bearer <redacted>"
+      ],
+      "openai_beta_header": false
+    },
+    {
+      "t": 1.001,
+      "dir": "client",
+      "type": "connected"
+    },
+    {
+      "t": 1.083,
+      "dir": "server",
+      "type": "session.created",
+      "event_id": "58fae375-e900-47ac-8421-4ffe50d9fd49",
+      "session": {
+        "id": "4c42748b-4aae-4262-ad24-aca802b58fe3",
+        "type": "realtime",
+        "object": "realtime.session",
+        "instructions": "<instructions 0 chars>",
+        "model": "grok-voice-3.0",
+        "voice": "Ara",
+        "tools": [],
+        "turn_detection": {
+          "type": "server_vad",
+          "threshold": 0.85,
+          "silence_duration_ms": 500,
+          "prefix_padding_ms": 333
+        },
+        "audio": {
+          "input": {
+            "format": {
+              "type": "audio/pcm"
+            },
+            "transport": "json",
+            "turn_detection": {
+              "type": "server_vad",
+              "threshold": 0.85,
+              "silence_duration_ms": 500,
+              "prefix_padding_ms": 333
+            }
+          },
+          "output": {
+            "format": {
+              "type": "audio/pcm"
+            },
+            "transport": "json",
+            "voice": "Ara"
+          }
+        },
+        "reasoning": {
+          "effort": "high"
+        }
+      }
+    },
+    {
+      "t": 1.083,
+      "dir": "server",
+      "type": "conversation.created",
+      "event_id": "94bed6c5-fd37-42c6-9243-38a7f3e6027b",
+      "conversation": {
+        "id": "b3139e4f-75f4-45e1-875c-624daa0526ab",
+        "object": "realtime.conversation"
+      }
+    },
+    {
+      "t": 1.083,
+      "dir": "server",
+      "type": "ping",
+      "event_id": "6993565e-7b84-48a5-8882-b8000329c8a3",
+      "timestamp": 1796912410821
+    },
+    {
+      "t": 2.588,
+      "dir": "client",
+      "type": "session.update",
+      "transcription_block": false
+    },
+    {
+      "t": 3.419,
+      "dir": "server",
+      "type": "session.updated",
+      "event_id": "24faeb66-181c-4ee6-9db7-8025c2a06bdf",
+      "session": {
+        "id": "4c42748b-4aae-4262-ad24-aca802b58fe3",
+        "type": "realtime",
+        "object": "realtime.session",
+        "instructions": "<instructions 977 chars>",
+        "model": "grok-voice-3.0",
+        "voice": "eve",
+        "tools": [
+          {
+            "type": "web_search"
+          },
+          {
+            "type": "x_search"
+          }
+        ],
+        "turn_detection": {
+          "type": "server_vad",
+          "threshold": 0.2,
+          "silence_duration_ms": 500,
+          "prefix_padding_ms": 300
+        },
+        "audio": {
+          "input": {
+            "format": {
+              "type": "audio/pcm",
+              "rate": 24000
+            },
+            "transport": "json",
+            "turn_detection": {
+              "type": "server_vad",
+              "threshold": 0.2,
+              "silence_duration_ms": 500,
+              "prefix_padding_ms": 300
+            }
+          },
+          "output": {
+            "format": {
+              "type": "audio/pcm",
+              "rate": 24000
+            },
+            "transport": "json",
+            "voice": "eve"
+          }
+        },
+        "reasoning": {
+          "effort": "high"
+        }
+      }
+    },
+    {
+      "t": 3.924,
+      "dir": "client",
+      "type": "response.cancel (no response active)"
+    },
+    {
+      "t": 4.199,
+      "dir": "server",
+      "type": "error",
+      "event_id": "f61c3925-ab40-4b96-bcfe-99d13b69c5ec",
+      "error": {
+        "type": "invalid_request_error",
+        "code": "invalid_request_error",
+        "message": "Cancellation failed: no active response found"
+      }
+    },
+    {
+      "t": 6.439,
+      "dir": "client",
+      "type": "conversation.item.create (input_text)",
+      "text": "Say hello in one short sentence."
+    },
+    {
+      "t": 6.44,
+      "dir": "client",
+      "type": "response.create"
+    },
+    {
+      "t": 6.712,
+      "dir": "server",
+      "type": "conversation.item.added",
+      "event_id": "d18aaf49-1ab2-4881-b1b2-48dfc4cc5b36",
+      "previous_item_id": null,
+      "item": {
+        "type": "message",
+        "id": "8b8d6ab9-4bc1-4226-a857-90cd5f5a0ebc",
+        "status": "completed",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Say hello in one short sentence."
+          }
+        ]
+      }
+    },
+    {
+      "t": 6.716,
+      "dir": "server",
+      "type": "response.created",
+      "event_id": "52d28bcf-3740-43c0-927c-14827886f153",
+      "response": {
+        "id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+        "object": "realtime.response",
+        "status": "in_progress",
+        "status_details": null,
+        "output": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    {
+      "t": 7.128,
+      "dir": "server",
+      "type": "response.output_item.added",
+      "event_id": "ec131e5a-3107-4670-bfc1-63e39626bf3e",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "item": {
+        "type": "message",
+        "id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+        "status": "in_progress",
+        "role": "assistant",
+        "content": []
+      }
+    },
+    {
+      "t": 7.128,
+      "dir": "server",
+      "type": "conversation.item.added",
+      "event_id": "dafd19c0-bbfe-47b5-ac64-d92f7521f32b",
+      "previous_item_id": "8b8d6ab9-4bc1-4226-a857-90cd5f5a0ebc",
+      "item": {
+        "type": "message",
+        "id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+        "status": "in_progress",
+        "role": "assistant",
+        "content": []
+      }
+    },
+    {
+      "t": 7.128,
+      "dir": "server",
+      "type": "response.content_part.added",
+      "event_id": "6b96481d-4b7f-4b7f-92d5-ce640c52adb2",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "part": {
+        "type": "audio",
+        "transcript": ""
+      }
+    },
+    {
+      "t": 7.128,
+      "dir": "server",
+      "type": "response.output_audio_transcript.delta",
+      "event_id": "bbc31e9e-e011-46af-b063-7be5d2565e2f",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<assistant transcript 15 chars>"
+    },
+    {
+      "t": 7.386,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "41b37050-6771-4534-ba2d-523470a4e6c6",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 31320 chars>",
+      "audio_duration_ms": 489,
+      "rid": "0"
+    },
+    {
+      "t": 7.386,
+      "dir": "server",
+      "type": "response.output_audio_transcript.delta",
+      "event_id": "43af5467-fa0b-4396-90a5-e8169fd74a43",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<assistant transcript 29 chars>"
+    },
+    {
+      "t": 7.386,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "4c698b09-ce57-4a69-9655-15feaef5d6a9",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 3916 chars>",
+      "audio_duration_ms": 61,
+      "rid": "1"
+    },
+    {
+      "t": 7.59,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "32296ef3-04ee-4018-a6d5-09ba24c89bd2",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 54808 chars>",
+      "audio_duration_ms": 856,
+      "rid": "2"
+    },
+    {
+      "t": 7.793,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "7e96619e-b88c-4bf3-aa45-c8715d6740a8",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 43064 chars>",
+      "audio_duration_ms": 672,
+      "rid": "3"
+    },
+    {
+      "t": 7.793,
+      "dir": "server",
+      "type": "response.output_audio_transcript.delta",
+      "event_id": "5c629065-1c3d-45fd-8ba8-4a3daae2b0cb",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<assistant transcript 5 chars>"
+    },
+    {
+      "t": 7.797,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "595f61a6-080f-41db-9533-c789cf048d06",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 45020 chars>",
+      "audio_duration_ms": 703,
+      "rid": "4"
+    },
+    {
+      "t": 7.885,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "52f76da0-9e56-4723-b2e9-dafad603d18f",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 37192 chars>",
+      "audio_duration_ms": 581,
+      "rid": "5"
+    },
+    {
+      "t": 7.885,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "03f78b7a-a1d5-4999-b9e8-93e3b73f9fcb",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 3916 chars>",
+      "audio_duration_ms": 61,
+      "rid": "6"
+    },
+    {
+      "t": 7.885,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "911d9616-6902-460e-afba-3b07f32ed5fa",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 5420 chars>",
+      "audio_duration_ms": 84,
+      "rid": "6"
+    },
+    {
+      "t": 7.885,
+      "dir": "server",
+      "type": "response.output_audio_transcript.delta",
+      "event_id": "4f46b49c-e84d-4ecf-a188-c59465160b5a",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<assistant transcript 35 chars>"
+    },
+    {
+      "t": 7.953,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "4c2db409-ffb8-44d9-a9f8-d4292d0de2d2",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 31320 chars>",
+      "audio_duration_ms": 489,
+      "rid": "7"
+    },
+    {
+      "t": 7.959,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "ce3e4bf5-a5ea-4061-b93b-27863f312dd1",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 58720 chars>",
+      "audio_duration_ms": 917,
+      "rid": "8"
+    },
+    {
+      "t": 7.959,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "13083bb3-820e-4a94-9c64-790c8deda554",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 21532 chars>",
+      "audio_duration_ms": 336,
+      "rid": "9"
+    },
+    {
+      "t": 7.959,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "65bcd5c1-f0ca-4680-8bf8-d2c9d22ef691",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 3916 chars>",
+      "audio_duration_ms": 61,
+      "rid": "10"
+    },
+    {
+      "t": 7.959,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "8e7e556d-d123-49cc-b627-ed8abc9d38e1",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 6760 chars>",
+      "audio_duration_ms": 105,
+      "rid": "10"
+    },
+    {
+      "t": 7.959,
+      "dir": "server",
+      "type": "response.output_audio_transcript.done",
+      "event_id": "ffa29de4-7d4f-4277-9769-1ab4bdfa0397",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "transcript": "<assistant transcript 84 chars>"
+    },
+    {
+      "t": 7.959,
+      "dir": "server",
+      "type": "response.output_audio.done",
+      "event_id": "8a2fba8f-91b7-437f-b818-000e8058916c",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0
+    },
+    {
+      "t": 7.959,
+      "dir": "server",
+      "type": "response.content_part.done",
+      "event_id": "ee49bc21-d962-47d4-8664-9faf30539319",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "content_index": 0,
+      "part": {
+        "type": "audio",
+        "transcript": "<assistant transcript 84 chars>"
+      }
+    },
+    {
+      "t": 7.959,
+      "dir": "server",
+      "type": "response.output_item.done",
+      "event_id": "41c9725d-7dd4-4af0-801f-699066260483",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "output_index": 0,
+      "item": {
+        "type": "message",
+        "id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+        "status": "completed",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "audio",
+            "transcript": "<assistant transcript 84 chars>"
+          }
+        ]
+      }
+    },
+    {
+      "t": 7.959,
+      "dir": "server",
+      "type": "response.done",
+      "event_id": "772e1134-ab7d-471e-bca2-977348d214bf",
+      "response_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "response": {
+        "id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+        "object": "realtime.response",
+        "status": "completed",
+        "status_details": null,
+        "output": [
+          {
+            "type": "message",
+            "id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "audio",
+                "transcript": "<assistant transcript 84 chars>"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "usage": {
+        "output_audio_seconds": 5.42,
+        "billable_audio_seconds": 1
+      }
+    },
+    {
+      "t": 7.959,
+      "dir": "client",
+      "type": "input_audio_buffer.append stream start",
+      "speech_chunks": 23,
+      "silence_chunks": 10,
+      "chunk_ms": 100
+    },
+    {
+      "t": 9.291,
+      "dir": "server",
+      "type": "input_audio_buffer.speech_started",
+      "event_id": "dd790bb2-b11c-477f-b6c7-3126b32abd0b",
+      "item_id": "8987119b-5a8c-4207-a1c9-0563b2a83e08",
+      "audio_start_ms": 480
+    },
+    {
+      "t": 10.269,
+      "dir": "client",
+      "type": "speech audio sent; silence start"
+    },
+    {
+      "t": 10.857,
+      "dir": "server",
+      "type": "input_audio_buffer.speech_stopped",
+      "event_id": "93332467-aeff-4c70-b483-bae5ad31fa46",
+      "item_id": "8987119b-5a8c-4207-a1c9-0563b2a83e08",
+      "audio_end_ms": 2600
+    },
+    {
+      "t": 11.07,
+      "dir": "server",
+      "type": "ping",
+      "event_id": "bd04a0d2-69e5-44f7-9c31-bebb024d5803",
+      "timestamp": 1796912420822
+    },
+    {
+      "t": 11.234,
+      "dir": "server",
+      "type": "input_audio_buffer.committed",
+      "event_id": "e9694475-44ac-4087-81fe-304743c8b487",
+      "previous_item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item_id": "8987119b-5a8c-4207-a1c9-0563b2a83e08"
+    },
+    {
+      "t": 11.234,
+      "dir": "server",
+      "type": "conversation.item.added",
+      "event_id": "2d597e56-2b9f-4fe7-ad22-0c90f222039f",
+      "previous_item_id": "73a43534-2c38-468f-8338-b08526bfeb8b",
+      "item": {
+        "type": "message",
+        "id": "8987119b-5a8c-4207-a1c9-0563b2a83e08",
+        "status": "completed",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_audio",
+            "transcript": "Look at this, what am I holding?"
+          }
+        ]
+      }
+    },
+    {
+      "t": 11.234,
+      "dir": "server",
+      "type": "conversation.item.input_audio_transcription.completed",
+      "event_id": "41f71bae-3324-43c4-8d98-2b4108fa64ba",
+      "item_id": "8987119b-5a8c-4207-a1c9-0563b2a83e08",
+      "transcript": "Look at this, what am I holding?",
+      "content_index": 0
+    },
+    {
+      "t": 11.234,
+      "dir": "server",
+      "type": "response.created",
+      "event_id": "268b17b4-5a0f-42c0-9c02-ce918a4055c1",
+      "response": {
+        "id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+        "object": "realtime.response",
+        "status": "in_progress",
+        "status_details": null,
+        "output": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    {
+      "t": 11.234,
+      "dir": "server",
+      "type": "response.output_item.added",
+      "event_id": "8d59d57a-f780-4ff9-9b95-8069c7ded04d",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "item": {
+        "type": "message",
+        "id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+        "status": "in_progress",
+        "role": "assistant",
+        "content": []
+      }
+    },
+    {
+      "t": 11.234,
+      "dir": "server",
+      "type": "conversation.item.added",
+      "event_id": "73ff428b-7df6-4f15-a675-41078656d373",
+      "previous_item_id": "8987119b-5a8c-4207-a1c9-0563b2a83e08",
+      "item": {
+        "type": "message",
+        "id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+        "status": "in_progress",
+        "role": "assistant",
+        "content": []
+      }
+    },
+    {
+      "t": 11.234,
+      "dir": "server",
+      "type": "response.content_part.added",
+      "event_id": "c719bf35-127d-4600-abd1-29f9e220d87d",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "part": {
+        "type": "audio",
+        "transcript": ""
+      }
+    },
+    {
+      "t": 11.234,
+      "dir": "server",
+      "type": "response.output_audio_transcript.delta",
+      "event_id": "1f7a3152-dc74-44c1-9cbd-bff8d7d6b553",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<assistant transcript 27 chars>"
+    },
+    {
+      "t": 11.26,
+      "dir": "client",
+      "type": "input_audio_buffer.append stream end (silence sent)"
+    },
+    {
+      "t": 11.494,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "24f25d31-96fe-41c2-a767-a1f7dc67bb0d",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 31320 chars>",
+      "audio_duration_ms": 489,
+      "rid": "11"
+    },
+    {
+      "t": 11.613,
+      "dir": "server",
+      "type": "response.output_audio_transcript.delta",
+      "event_id": "30ebe510-7e31-40cb-ad41-ac4c0d1181f6",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<assistant transcript 12 chars>"
+    },
+    {
+      "t": 11.681,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "1834d708-f3c1-4073-a93a-a77e05fbc9c5",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 45020 chars>",
+      "audio_duration_ms": 703,
+      "rid": "12"
+    },
+    {
+      "t": 11.681,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "b4ac1751-9828-408b-83ba-ef35f84dade1",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 13704 chars>",
+      "audio_duration_ms": 214,
+      "rid": "13"
+    },
+    {
+      "t": 11.869,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "0bd26e8c-0bd0-457a-8ef6-ffb96e8d8435",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 43064 chars>",
+      "audio_duration_ms": 672,
+      "rid": "14"
+    },
+    {
+      "t": 11.869,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "940296ff-0465-4ac4-8b23-9998b631e0b7",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 3916 chars>",
+      "audio_duration_ms": 61,
+      "rid": "15"
+    },
+    {
+      "t": 11.869,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "e4b9b985-a099-4a36-86e0-3716a8f176a4",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 5708 chars>",
+      "audio_duration_ms": 89,
+      "rid": "15"
+    },
+    {
+      "t": 12.371,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "e419b02c-df09-41c2-9a9c-2c29dc252e1e",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 31320 chars>",
+      "audio_duration_ms": 489,
+      "rid": "16"
+    },
+    {
+      "t": 12.371,
+      "dir": "server",
+      "type": "response.output_audio_transcript.delta",
+      "event_id": "f26f24a7-82ba-49e2-a47c-daa03a0363c3",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<assistant transcript 35 chars>"
+    },
+    {
+      "t": 12.501,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "6f8a3257-f540-418a-b807-1e6198840b5b",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 58720 chars>",
+      "audio_duration_ms": 917,
+      "rid": "17"
+    },
+    {
+      "t": 12.503,
+      "dir": "server",
+      "type": "response.output_audio_transcript.delta",
+      "event_id": "21cc3deb-1b62-4bdc-b25c-9bab73569283",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<assistant transcript 45 chars>"
+    },
+    {
+      "t": 12.561,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "994b0c0d-142e-44c5-a005-9ad3ffee811e",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 25448 chars>",
+      "audio_duration_ms": 397,
+      "rid": "18"
+    },
+    {
+      "t": 12.561,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "b6d6a071-da17-42a0-8315-d4ca8f49568b",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 37192 chars>",
+      "audio_duration_ms": 581,
+      "rid": "19"
+    },
+    {
+      "t": 12.632,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "6ff0af04-52b9-4d76-b471-5c247245e561",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 62636 chars>",
+      "audio_duration_ms": 978,
+      "rid": "20"
+    },
+    {
+      "t": 12.687,
+      "dir": "server",
+      "type": "response.output_audio_transcript.delta",
+      "event_id": "3b90fc10-c2a9-4731-95de-85312b9b2326",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<assistant transcript 47 chars>"
+    },
+    {
+      "t": 12.75,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "f7db7b61-5fd9-4b0f-8733-01cd3c67d02e",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 107656 chars>",
+      "audio_duration_ms": 1682,
+      "rid": "21"
+    },
+    {
+      "t": 12.75,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "cbbda7a1-dd87-40fb-94d2-3819ab9e83a4",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 15660 chars>",
+      "audio_duration_ms": 244,
+      "rid": "22"
+    },
+    {
+      "t": 12.832,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "fedfd5a8-cf86-4ea0-9796-01563debcb90",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 121356 chars>",
+      "audio_duration_ms": 1896,
+      "rid": "23"
+    },
+    {
+      "t": 12.879,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "151e9f7d-bfa1-4db7-9ffd-73b8315c49d3",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 66552 chars>",
+      "audio_duration_ms": 1039,
+      "rid": "24"
+    },
+    {
+      "t": 12.888,
+      "dir": "server",
+      "type": "response.output_audio_transcript.delta",
+      "event_id": "d2321a3e-0828-44e8-bd66-cd3bde621a4e",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<assistant transcript 51 chars>"
+    },
+    {
+      "t": 12.888,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "59ce714c-d24d-468c-9716-b069fa1880a4",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 56764 chars>",
+      "audio_duration_ms": 886,
+      "rid": "25"
+    },
+    {
+      "t": 13.017,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "048f1cb7-6b36-4400-8380-9304cd24405a",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 183992 chars>",
+      "audio_duration_ms": 2874,
+      "rid": "26"
+    },
+    {
+      "t": 13.017,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "aa4fff5b-c0b5-4671-b078-2c63b7b56da7",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 5872 chars>",
+      "audio_duration_ms": 91,
+      "rid": "27"
+    },
+    {
+      "t": 13.017,
+      "dir": "server",
+      "type": "response.output_audio.delta",
+      "event_id": "a0fa413a-6268-49a5-8f2d-38d6c5d6e9f3",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "<base64 4456 chars>",
+      "audio_duration_ms": 69,
+      "rid": "27"
+    },
+    {
+      "t": 13.017,
+      "dir": "server",
+      "type": "response.output_audio_transcript.done",
+      "event_id": "4d204341-83ca-4c64-a501-7a44ff45a595",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "transcript": "<assistant transcript 217 chars>"
+    },
+    {
+      "t": 13.017,
+      "dir": "server",
+      "type": "response.output_audio.done",
+      "event_id": "e642d830-f823-4732-be4d-027be1258925",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0
+    },
+    {
+      "t": 13.017,
+      "dir": "server",
+      "type": "response.content_part.done",
+      "event_id": "586a62c6-1a2a-4c49-a6bc-3b6e9703b8b9",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "item_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "content_index": 0,
+      "part": {
+        "type": "audio",
+        "transcript": "<assistant transcript 217 chars>"
+      }
+    },
+    {
+      "t": 13.017,
+      "dir": "server",
+      "type": "response.output_item.done",
+      "event_id": "9aaac645-b93f-4008-8a66-eb5042e388ef",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "output_index": 0,
+      "item": {
+        "type": "message",
+        "id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+        "status": "completed",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "audio",
+            "transcript": "<assistant transcript 217 chars>"
+          }
+        ]
+      }
+    },
+    {
+      "t": 13.017,
+      "dir": "server",
+      "type": "response.done",
+      "event_id": "fa0a53a3-a1f6-4366-ab71-a94945436275",
+      "response_id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+      "response": {
+        "id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+        "object": "realtime.response",
+        "status": "completed",
+        "status_details": null,
+        "output": [
+          {
+            "type": "message",
+            "id": "5860ae63-2b3c-405f-b315-a9229e1c6eac",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "audio",
+                "transcript": "<assistant transcript 217 chars>"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "usage": {
+        "output_audio_seconds": 14.38,
+        "billable_audio_seconds": 6
+      }
+    },
+    {
+      "t": 13.273,
+      "dir": "client",
+      "type": "close"
+    }
+  ]
+}

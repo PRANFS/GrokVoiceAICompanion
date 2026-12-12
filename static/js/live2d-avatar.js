@@ -421,6 +421,45 @@ class Live2DAvatar {
     }
     
     /**
+     * Pause while another avatar (a custom character) is shown: stop the PixiJS
+     * ticker, cancel the animation frame and clear the blink timer. Safe to call
+     * more than once; resume() undoes it. Nothing else changes.
+     */
+    pause() {
+        if (this.app?.ticker) this.app.ticker.stop();
+        // pixi-live2d-display updates the model from PIXI.Ticker.shared and adds up
+        // the elapsed time until the next render, so take the model off that ticker
+        // too; otherwise the first frame after resume() would advance motions and
+        // physics by the whole pause at once.
+        if (this.model && this.model.autoUpdate) {
+            this.model.autoUpdate = false;
+            this._pausedModel = this.model;
+        }
+        if (this.animationFrame) {
+            cancelAnimationFrame(this.animationFrame);
+            this.animationFrame = null;
+        }
+        if (this.blinkTimer) {
+            clearTimeout(this.blinkTimer);
+            this.blinkTimer = null;
+        }
+    }
+    
+    /**
+     * Undo pause(): restart the PixiJS ticker, the animation frame and the blink
+     * timer. Safe to call more than once, and harmless when not paused.
+     */
+    resume() {
+        const model = this._pausedModel;
+        this._pausedModel = null;
+        if (model && model === this.model && !model.autoUpdate) model.autoUpdate = true;
+        if (!this.app) return;  // init() starts the loop and the blinks itself
+        this.app.ticker.start();
+        if (!this.animationFrame) this.startAnimationLoop();
+        if (!this.blinkTimer) this.scheduleBlink();
+    }
+    
+    /**
      * Cleanup
      */
     destroy() {
